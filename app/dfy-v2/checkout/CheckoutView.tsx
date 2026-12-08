@@ -13,7 +13,12 @@ import { type CheckoutPrefill, PREFILL_KEY } from '@/lib/checkout-prefill';
 import { collectSignals } from '@/lib/client-signals';
 import { LEGAL } from '@/lib/legal';
 import { PRODUCT_NAME } from '@/lib/offer';
-import { trackDfyAddToCart, trackDfyInitiateCheckout } from '@/lib/track';
+import {
+  trackDfyAddToCart,
+  trackDfyInitiateCheckout,
+  trackDfyV3AddToCart,
+  trackDfyV3InitiateCheckout,
+} from '@/lib/track';
 
 import RevealOnScroll from '../components/RevealOnScroll';
 import { DFY_V2_PRICE_LABEL } from '../price';
@@ -288,8 +293,9 @@ const CheckoutContent: React.FC<{ copy: CheckoutCopy }> = ({ copy }) => {
   useEffect(() => {
     if (arrived.current) return;
     arrived.current = true;
-    trackDfyAddToCart();
-  }, []);
+    if (copy.source === 'dfy_v3') trackDfyV3AddToCart();
+    else trackDfyAddToCart();
+  }, [copy.source]);
 
   // Fill in what the /dfy-v3 quiz already collected.
   useEffect(() => {
@@ -332,7 +338,8 @@ const CheckoutContent: React.FC<{ copy: CheckoutCopy }> = ({ copy }) => {
     };
 
     setIsLoading(true);
-    trackDfyInitiateCheckout(person);
+    if (copy.source === 'dfy_v3') trackDfyV3InitiateCheckout(person);
+    else trackDfyInitiateCheckout(person);
 
     try {
       if (!(await loadRazorpay())) throw new Error('sdk');

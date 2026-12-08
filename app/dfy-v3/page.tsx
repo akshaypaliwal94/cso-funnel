@@ -137,8 +137,8 @@ function Qualify() {
     setStage('contact');
   };
 
-  /* Step 6. Everyone who answers it is a Lead and goes to the lead Pabbly with
-     their answers, qualified or not; only a pass is a QualifiedLead. The
+  /* Step 6. Everyone who answers it is a lead_event_v3 and goes to the lead Pabbly with
+     their answers, qualified or not; only a pass is a qualified_lead_event_v3. The
      details then wait in sessionStorage to prefill the checkout. */
   const submitContact = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -703,7 +703,7 @@ function QualifyBtn({ className = 'btn' }: { className?: string }) {
 export default function DfyV3Page() {
   return (
     <>
-      <DfyFunnelTracker />
+      <DfyFunnelTracker v3 />
       <div className="topline">FOR COACHES, CONSULTANTS &amp; SERVICE PROVIDERS WITH A PROVEN OFFER</div>
       <header className="navigation">
         <nav className="wrap nav-inner" aria-label="Main navigation">

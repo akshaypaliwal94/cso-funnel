@@ -107,7 +107,7 @@ export function trackInitiateCheckout(person: Person) {
 }
 
 /* The /dfy-v2 funnel's equivalents: same events and rules, sent to its own
-   pixel. Its Purchase comes from the webhook. /dfy-v3 shares them. */
+   pixel. Its Purchase comes from the webhook. */
 
 export function trackDfyViewContent() {
   once("dfy_view_content", () => {
@@ -123,19 +123,33 @@ export function trackDfyInitiateCheckout(person: Person) {
   capi("InitiateCheckout", person, "dfy_v2");
 }
 
-/* /dfy-v3 quiz: Lead when the details step is submitted, whatever the
-   outcome; QualifiedLead when the answers pass and the ₹97 step shows. Both
-   carry the details just typed. Once per session each, so a restart or a
-   Back-and-forward does not recount. */
+/* /dfy-v3: the same moments under its own custom names, to the dfy-v2 pixel.
+   lead_event_v3 fires when the quiz's details step is submitted, whatever the
+   outcome; qualified_lead_event_v3 when the answers pass. Once per session
+   each. Its Purchase is purchase_event_v3, from the webhook. */
+
+export function trackDfyV3ViewContent() {
+  once("dfy_v3_view_content", () => {
+    capi("vc_event_v3", {}, "dfy_v2");
+  });
+}
+
+export function trackDfyV3AddToCart() {
+  capi("atc_event_v3", {}, "dfy_v2");
+}
+
+export function trackDfyV3InitiateCheckout(person: Person) {
+  capi("ic_event_v3", person, "dfy_v2");
+}
 
 export function trackDfyLead(person: Person) {
   once("dfy_lead", () => {
-    capi("Lead", person, "dfy_v2");
+    capi("lead_event_v3", person, "dfy_v2");
   });
 }
 
 export function trackDfyQualifiedLead(person: Person) {
   once("dfy_qualified_lead", () => {
-    capi("QualifiedLead", person, "dfy_v2");
+    capi("qualified_lead_event_v3", person, "dfy_v2");
   });
 }

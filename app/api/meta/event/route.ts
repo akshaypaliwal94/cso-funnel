@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { CHECKOUT_CONFIG, capiReady, metaFor } from "@/lib/checkout-config";
-import { sendCapiEvent, sha256Hex, type SendableEvent } from "@/lib/meta-capi";
+import { DFY_V3_EVENTS, sendCapiEvent, sha256Hex, type SendableEvent } from "@/lib/meta-capi";
 
 /**
  * One route for the three PRE-PAYMENT events: ViewContent, AddToCart and
@@ -19,7 +19,7 @@ import { sendCapiEvent, sha256Hex, type SendableEvent } from "@/lib/meta-capi";
  * webhook's equivalents have to travel via the order notes, because that
  * request comes from Razorpay. See lib/request-signals.ts.
  */
-const ALLOWED: SendableEvent[] = ["ViewContent", "AddToCart", "InitiateCheckout", "Lead", "QualifiedLead"];
+const ALLOWED: SendableEvent[] = ["ViewContent", "AddToCart", "InitiateCheckout", ...DFY_V3_EVENTS];
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;

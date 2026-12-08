@@ -3,12 +3,8 @@ import crypto from "crypto";
 /**
  * Meta Conversions API primitives, shared by every server-side event route.
  *
- * STANDARD EVENT NAMES ONLY. A custom event cannot be an Aggregated Event
- * Measurement priority event, does not populate Meta's standard funnel report,
- * and cannot be optimised against the same way. There is no custom event on
- * this funnel at all: the offer has no qualifying question on the checkout, so
- * there is nothing for a QualifiedLead segment to split on. If the client ever
- * adds one, it goes in the CustomEvent union below and nowhere else.
+ * Standard event names everywhere except /dfy-v3, which sends its own custom
+ * names (the *_event_v3 set below). Every name lives in a closed union.
  *
  * ── Classification hygiene ────────────────────────────────────────────────
  * Meta classifies a dataset into its restricted "Health and wellness
@@ -62,7 +58,6 @@ export type StandardEvent =
   | "ViewContent"
   | "AddToCart"
   | "InitiateCheckout"
-  | "Lead" // /dfy-v3 only: the quiz's last question answered
   | "Purchase";
 
 /**
@@ -75,7 +70,23 @@ export type StandardEvent =
  * (Atul, 2026-10-22). It is sent only by the webhook, alongside Purchase,
  * through `alsoAs`, never on its own.
  */
-export type CustomEvent = "sales" | "QualifiedLead"; // QualifiedLead: /dfy-v3 quiz passed
+export type CustomEvent =
+  | "sales"
+  /* /dfy-v3 sends only these, in place of the standard names (Atul, 2026-12-08). */
+  | "vc_event_v3"
+  | "atc_event_v3"
+  | "ic_event_v3"
+  | "lead_event_v3"
+  | "qualified_lead_event_v3"
+  | "purchase_event_v3";
+
+export const DFY_V3_EVENTS: CustomEvent[] = [
+  "vc_event_v3",
+  "atc_event_v3",
+  "ic_event_v3",
+  "lead_event_v3",
+  "qualified_lead_event_v3",
+];
 
 export type SendableEvent = StandardEvent | CustomEvent;
 
