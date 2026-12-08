@@ -2,13 +2,14 @@
 
 import { useEffect } from 'react';
 
-import { trackDfyViewContent } from '@/lib/track';
+import { trackDfyV3ViewContent, trackDfyViewContent } from '@/lib/track';
 
-/** Landing-page view for /dfy-v2: ViewContent to its own pixel, once per session. */
-export default function DfyFunnelTracker() {
+/** Landing-page view to the /dfy-v2 pixel, once per session: ViewContent, or vc_event_v3 on /dfy-v3. */
+export default function DfyFunnelTracker({ v3 = false }: { v3?: boolean }) {
   useEffect(() => {
-    trackDfyViewContent();
-  }, []);
+    if (v3) trackDfyV3ViewContent();
+    else trackDfyViewContent();
+  }, [v3]);
 
   return null;
 }

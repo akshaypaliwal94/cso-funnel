@@ -105,8 +105,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, pabbly, capi: "skipped-test" });
   }
 
-  /* /dfy-v2 sales go to that funnel's own pixel. */
+  /* /dfy-v2 sales go to that funnel's own pixel; /dfy-v3 sales too, under its custom name. */
   const funnel = isDfy ? "dfy_v2" : "main";
+  const isV3 = isDfy && ctx.source === "dfy_v3";
+  const purchaseName = isV3 ? "purchase_event_v3" : `Purchase${isDfy ? " + sales" : ""}`;
   if (!capiReady(funnel)) {
     console.warn(`[rzp-webhook] CAPI not configured for ${funnel}, Meta Purchase not sent`);
     return NextResponse.json({ ok: true, pabbly, capi: "skipped" });
@@ -117,9 +119,9 @@ export async function POST(req: Request) {
   const result = await sendCapiEvent({
     pixelId: metaFor(funnel).pixelId,
     accessToken: metaFor(funnel).accessToken,
-    eventName: "Purchase",
+    eventName: isV3 ? "purchase_event_v3" : "Purchase",
     /* /dfy-v2 only: `sales`, an exact duplicate of this Purchase, as a backup. */
-    alsoAs: isDfy ? ["sales"] : [],
+    alsoAs: isDfy && !isV3 ? ["sales"] : [],
     eventId: paymentId,
     eventSourceUrl,
     user: {
@@ -147,6 +149,6 @@ export async function POST(req: Request) {
     testEventCode: CHECKOUT_CONFIG.meta.testEventCode || undefined,
   });
 
-  console.log(`[rzp-webhook] ${paymentId} Purchase${isDfy ? " + sales" : ""} (${funnel}) capi=${result.ok}`);
+  console.log(`[rzp-webhook] ${paymentId} ${purchaseName} (${funnel}) capi=${result.ok}`);
   return NextResponse.json({ ok: true, pabbly, capi: result.ok ? "sent" : "error" });
 }
