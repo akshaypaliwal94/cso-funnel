@@ -8,8 +8,8 @@ import React, { useEffect, useRef } from 'react';
 export type CalEvent = { namespace: string; calLink: string };
 
 export const DFY_V2_CAL: CalEvent = {
-  namespace: 'audit',
-  calLink: 'akshay-paliwal-zxrvel/audit',
+  namespace: 'business-audit-1-1-meeting',
+  calLink: 'akshay-paliwal/business-audit-1-1-meeting',
 };
 
 export const DFY_V3_CAL: CalEvent = {
