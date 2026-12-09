@@ -8,9 +8,9 @@ import DfyV2Skin from './DfyV2Skin';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'TGO AI Growth Engine | Get More Paying Clients From Meta Ads',
+  title: 'Your AI Marketing Team, Installed For You | TGO',
   description:
-    'Get more paying clients from Meta Ads without paying a marketing agency every month. TGO diagnoses growth leaks, installs your advertising systems and AI Growth Command Center, and trains you to use them.',
+    "We first find what's stopping your business from growing through ads. Then we fix the gaps and install AI marketing workflows built from 7 years of hands-on agency experience.",
 };
 
 export const viewport: Viewport = {
